@@ -1,75 +1,35 @@
-# React + TypeScript + Vite
+# Job Application Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple web app built with React, TypeScript, and Vite to keep track of job applications in one place. Your data is saved automatically in your browser.
 
-Currently, two official plugins are available:
+## What You Can Do
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Add a job:** Enter the role, company, location, work mode (`Remote`, `Hybrid`, `On-site`), date applied, stage, and optional notes.
+- **Change stage:** Update any application's stage between **Saved**, **Applied**, **Interview**, **Offer**, and **Rejected**.
+- **Search and filter:** Search by company or role, or filter by stage and work mode.
+- **See progress at a glance:** View application counts and summary stats at the top of the page.
+- **Delete entries:** Remove applications you no longer want to track.
+- **Automatic saving:** Changes are stored in your browser's `localStorage`, with sample jobs loaded on your first visit.
 
-## React Compiler
+## Built With
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19**
+- **TypeScript**
+- **Vite**
+- **ESLint**
 
-## Expanding the ESLint configuration
+## Folder Overview
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+```text
+src/
+├── App.tsx                    # Main app layout, state, filtering, and job list
+├── main.tsx                   # App entry point
+├── storage.ts                 # Saves and loads jobs from localStorage
+├── types.ts                   # TypeScript types for jobs and filters
+├── components/
+│   ├── ApplicationForm.tsx    # Form for adding a new job application
+│   └── summaryBar.tsx         # Displays summary counts and stats
+├── data/
+│   └── seedData.ts            # Initial sample job applications
+└── utils/
+    └── calculations.ts        # Filtering and summary calculation logic
